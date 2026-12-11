@@ -1,0 +1,27 @@
+{
+  "release_name": "industrial_defect_release",
+  "deployment_type": "standalone_python_source_plus_user_supplied_frozen_checkpoint",
+  "model": "R18_RGB_seed456",
+  "source_protocol": "frozen official KolektorSDD2 test 2026-11-20",
+  "model_architecture": "ResNet18UNetRGB_controlled_v1",
+  "checkpoint_file": "models/r18_rgb_seed456.pt",
+  "expected_checkpoint_sha256": "c0f6257ca30a5dd165a294096c1f64f06a619e87323749a359e66b4d83eed0f5",
+  "input": "RGB, H640 W256 letterbox; ImageNet normalization inside model",
+  "decision": "NG if any sigmoid probability >= 0.20 on 640x256 model output (includes padding)",
+  "threshold": 0.2,
+  "official_test": {
+    "images": 1004,
+    "gt_positive": 110,
+    "gt_negative": 894,
+    "fn": 17,
+    "fp": 4,
+    "recall": 0.84545,
+    "fnr": 0.15455,
+    "fpr": 0.0044742729306487695,
+    "global_dice": 0.81,
+    "iou": 0.6807
+  },
+  "weight_in_archive": false,
+  "verification": "checksum + checkpoint metadata + strict state_dict + forward pass",
+  "warning": "model performance not certified for industrial deployment"
+}
